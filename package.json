@@ -1,0 +1,48 @@
+{
+  "name": "@zhexin/srs",
+  "version": "0.1.0",
+  "description": "Encode and decode SRS rule sets in Node.js and browsers with Go WebAssembly",
+  "keywords": [
+    "esm",
+    "rule-set",
+    "srs",
+    "typescript",
+    "wasm"
+  ],
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiang-zhexin/srs-ts.git"
+  },
+  "files": [
+    "dist/"
+  ],
+  "type": "module",
+  "types": "./dist/node.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/node.d.ts",
+      "node": "./dist/node.js",
+      "default": "./dist/browser.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./srs.wasm": "./dist/srs.wasm"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "prepack": "tsc",
+    "fmt": "oxfmt",
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

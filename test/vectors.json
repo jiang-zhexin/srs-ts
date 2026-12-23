@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "input": {
+        "version": 1,
+        "rules": [
+          {
+            "domain_suffix": ["example.net", ".example.org"]
+          }
+        ]
+      },
+      "base64": "U1JTAXjaYmRgYmBkYGBgYHNgYGBkkA0FgRCp9JKi1Pw8Pb3U1JycgoLc3MTEiorUVD09Xt7/DIABAPAIDLg="
+    },
+    {
+      "input": {
+        "version": 2,
+        "rules": [
+          {
+            "domain_suffix": ["example.net", ".example.org"]
+          }
+        ]
+      },
+      "base64": "U1JTAnjaYmRgYmBkYGBgYGZgYGBkYA8FgRDJ9JKi1Pw8Pb3U1JycgoLc3MTEiorUVD0u3v8MgAEA1gwMLQ=="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": []
+      },
+      "base64": "U1JTAnjaYgAMAAABAAE="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "domain": "中国.公司",
+            "query_type": ["A", "AAAA"],
+            "port": [80, 443]
+          },
+          {
+            "ip_cidr": ["10.0.0.0/9", "10.128.0.0/9", "2001:db8::/32"]
+          }
+        ]
+      },
+      "base64": "U1JTAnjaTMixCYAwEEDRf0cIGAg4gEUmcBaXsnYANwjaB8RtvDlOtMorfvEVFGH6AkBBAGKtNdvWbD1m2++nnYOyyOUQBQDQkICQ3H0skhudf3iPdwDSCx9k"
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "type": "logical",
+            "mode": "or",
+            "rules": [
+              {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                  {
+                    "network_is_constrained": true
+                  }
+                ],
+                "invert": true
+              }
+            ]
+          }
+        ]
+      },
+      "base64": "U1JTA3jaYmRkZGRkYGQQ+c/AyAAYAAStARs="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "type": "logical",
+            "mode": "or",
+            "rules": [
+              {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                  {
+                    "network_type": "wifi",
+                    "network_is_expensive": true
+                  }
+                ],
+                "invert": true
+              }
+            ]
+          }
+        ]
+      },
+      "base64": "U1JTA3jaYmRkZGRkYGQQYmQQ/s/AyAAYAAVUAS0="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "type": "logical",
+            "mode": "or",
+            "rules": [
+              {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                  {
+                    "network_interface_address": {
+                      "wifi": "10.0.0.0/8"
+                    }
+                  }
+                ],
+                "invert": true
+              }
+            ]
+          }
+        ]
+      },
+      "base64": "U1JTBHjaBMCxCQAgDADBP7AQe/cfNTmQvpxX3Uk7AAZwATQ="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "default_interface_address": "1.1.1.1/32"
+          },
+          {
+            "network_type": "cellular"
+          }
+        ]
+      },
+      "base64": "U1JTBHjaYmIQY2RhZGRkVPjPwCDEyPifATAADYICVA=="
+    },
+    {
+      "input": {
+        "version": 5,
+        "rules": [
+          {
+            "type": "logical",
+            "mode": "or",
+            "rules": [
+              {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                  {
+                    "network_type": "ethernet"
+                  },
+                  {
+                    "package_name_regex": "^org\\.test"
+                  }
+                ],
+                "invert": true
+              }
+            ]
+          },
+          {
+            "default_interface_address": "::1"
+          }
+        ]
+      },
+      "base64": "U1JTBXjaYmJkZGRkYGIQYmT6z8AgzsgVl1+UHqNXklpc8p+BkYFBjFGAARUwNvxnAAwA1wUH1g=="
+    }
+  ],
+  "adguard": "U1JTAnjaYmQQYGBkAAMog3HVqlU86UX5eqk5BbmJFalc/xkAAwBQGQea"
+}

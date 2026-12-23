@@ -17,24 +17,34 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
+      - uses: actions/setup-go@v6
         with:
-          deno-version: latest
-          cache: true
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
 
-      - name: Publish package
-        run: deno publish --set-version ${{ github.event.release.tag_name }}
-
-      - run: deno pack --output srs.tgz --set-version ${{ github.event.release.tag_name }}
-
-      - uses: actions/setup-node@v6
+      - uses: nubjs/setup-nub@v0
         with:
-          node-version: latest
           registry-url: "https://registry.npmjs.org"
 
-      - run: tar -xzf srs.tgz
-      - working-directory: package
+      - name: Install dependencies
+        run: nub ci
+
+      - name: Build WASM
+        working-directory: go
+        env:
+          GOWORK: off
+          GOOS: wasip1
+          GOARCH: wasm
+          CGO_ENABLED: "0"
         run: |
-          npm pkg set repository.url="git+https://github.com/jiang-zhexin/srs-ts.git"
-          npm publish --tag latest
+          go mod vendor
+          go build -mod=vendor -overlay=overlay.json -buildvcs=false -trimpath -buildmode=c-shared -ldflags="-s -w" -o ../dist/srs.wasm .
+
+      - name: Build TypeScript
+        run: nub run build
+
+      - name: Run tests
+        run: nub run test
+
+      - name: Publish package
+        run: nub publish --tag latest --provenance --no-git-checks

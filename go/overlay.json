@@ -1,0 +1,9 @@
+{
+  "Replace": {
+    "vendor/github.com/sagernet/sing/common/buf/buffer_unix.go": "",
+    "vendor/github.com/sagernet/sing/common/bufio/copy_direct_posix.go": "",
+    "vendor/github.com/sagernet/sing/common/bufio/vectorised_unix.go": "",
+    "vendor/github.com/sagernet/sing/common/bufio/syscall_wasm.go": "patches/syscall_wasm.go",
+    "vendor/github.com/sagernet/sing-box/constant/goos/zgoos_wasip1.go": "patches/zgoos_wasip1.go"
+  }
+}
