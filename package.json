@@ -1,6 +1,6 @@
 {
   "name": "@zhexin/srs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encode and decode SRS rule sets in Node.js and browsers with Go WebAssembly",
   "keywords": [
     "esm",

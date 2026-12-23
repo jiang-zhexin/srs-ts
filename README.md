@@ -1,13 +1,13 @@
-# srs-ts
+# @zhexin/srs
 
 An independent, ESM-only SRS rule-set codec for Node.js and modern browsers. Uses the upstream Go implementation compiled to WebAssembly. No Go toolchain, CLI, temporary files, or remote service is required by consumers.
 
 ```sh
-npm install srs-ts
+npm install @zhexin/srs
 ```
 
 ```ts
-import { encode, decode, type RuleSet } from "srs-ts";
+import { encode, decode, type RuleSet } from "@zhexin/srs";
 
 const source: RuleSet = {
   version: 5,
@@ -36,11 +36,11 @@ decode(data: Uint8Array | ArrayBuffer): RuleSet
 - Pass a JSON-compatible **source rule set**, not a JSON string, a full configuration, or a tagged rule-set reference. `decode` accepts Node `Buffer` and sliced byte views as well. Returned bytes are independent of WebAssembly memory.
 - Importing the module asynchronously loads and compiles the bundled `srs.wasm` with top-level `await`. The two functions are synchronous. There is no `init()` call. Errors are thrown. Large inputs can block the calling thread; use a Worker for interactive applications.
 - The exported types are `Codec`, `RuleSet`, `RuleSetVersion`, `HeadlessRule`, `DefaultRule`, `LogicalRule`, `InterfaceType`, and `Listable<T>`. See [src/types.ts](src/types.ts) for the fields.
-- For lazy loading, custom WASM URLs, or edge runtimes (such as Cloudflare Workers) where top-level `await` or dynamic compilation is undesirable, import `createCodec` from `srs-ts/core` and pass a `WebAssembly.Module`:
+- For lazy loading, custom WASM URLs, or edge runtimes (such as Cloudflare Workers) where top-level `await` or dynamic compilation is undesirable, import `createCodec` from `@zhexin/srs/core` and pass a `WebAssembly.Module`:
 
 ```ts
-import { createCodec } from "srs-ts/core";
-import wasm from "srs-ts/srs.wasm";
+import { createCodec } from "@zhexin/srs/core";
+import wasm from "@zhexin/srs/srs.wasm";
 
 const { encode, decode } = createCodec(wasm);
 ```
@@ -68,7 +68,7 @@ Empty lists and false flags do not require a higher version. **Version 1** has l
 
 - Node.js 20+ ESM: the WASM file is read relative to the installed module, **not** the working directory. No `node:wasi` experimental flag is needed.
 - Browsers: use an ESM bundler that supports top-level `await` and `new URL('./srs.wasm', import.meta.url)` assets. Serve the emitted asset over HTTP(S) with `application/wasm` for streaming compilation; a byte-buffer fallback handles other MIME types. Your CSP must allow WebAssembly. Test your bundler's asset handling before deployment.
-- The binary is also exported at `srs-ts/srs.wasm` for tools that need to copy it, and `srs-ts/core` exports `createCodec(module)` with zero runtime dependencies. The low-level WASM ABI is internal.
+- The binary is also exported at `@zhexin/srs/srs.wasm` for tools that need to copy it, and `@zhexin/srs/core` exports `createCodec(module)` with zero runtime dependencies. The low-level WASM ABI is internal.
 
 ## Build and test
 

@@ -1,4 +1,4 @@
-// srs-ts: WASI platform constants for sing-box/constant/goos.
+// @zhexin/srs: WASI platform constants for sing-box/constant/goos.
 package goos
 
 const GOOS = "wasip1"

@@ -92,7 +92,7 @@ test("invalid input, no silent upgrades or data loss", () => {
     { version: 0, rules: [] },
     { version: 3, rules: [null] },
   ]) {
-    expect(() => encode(input as unknown as RuleSet)).toThrow(/srs-ts/);
+    expect(() => encode(input as unknown as RuleSet)).toThrow(/@zhexin\/srs/);
   }
   for (const [version, rule] of [
     [4, { package_name_regex: "x" }],
@@ -104,7 +104,7 @@ test("invalid input, no silent upgrades or data loss", () => {
     [5, { unknown: "no" }],
     [5, { type: "logical", mode: "xor", rules: [] }],
   ] as const) {
-    expect(() => encode({ version, rules: [rule] } as unknown as RuleSet)).toThrow(/srs-ts/);
+    expect(() => encode({ version, rules: [rule] } as unknown as RuleSet)).toThrow(/@zhexin\/srs/);
   }
   expect(() => decode(Buffer.from(vectors.adguard, "base64"))).toThrow(/AdGuard/);
 });
@@ -128,7 +128,7 @@ test("reject invalid magic, bad versions and truncated headers", () => {
     Buffer.from("SRS\x06"),
     valid.subarray(0, 5),
   ]) {
-    expect(() => decode(input as unknown as Uint8Array)).toThrow(/srs-ts/);
+    expect(() => decode(input as unknown as Uint8Array)).toThrow(/@zhexin\/srs/);
   }
   expect(decode(valid)).toEqual(sample);
 });

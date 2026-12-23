@@ -140,13 +140,15 @@ export function createCodec(module: WebAssembly.Module): Codec {
       const details = active.drainStderr();
       runtime = undefined;
       throw new Error(
-        details ? `srs-ts: WASM execution failed: ${details}` : "srs-ts: WASM execution failed",
+        details
+          ? `@zhexin/srs: WASM execution failed: ${details}`
+          : "@zhexin/srs: WASM execution failed",
         {
           cause,
         },
       );
     }
-    if (size < 0) throw new Error(`srs-ts: ${decoder.decode(result)}`);
+    if (size < 0) throw new Error(`@zhexin/srs: ${decoder.decode(result)}`);
     return result;
   }
 
@@ -159,7 +161,7 @@ export function createCodec(module: WebAssembly.Module): Codec {
   function decode(data: Uint8Array | ArrayBuffer): RuleSet {
     const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
     if (!(bytes instanceof Uint8Array))
-      throw new TypeError("srs-ts: expected Uint8Array or ArrayBuffer");
+      throw new TypeError("@zhexin/srs: expected Uint8Array or ArrayBuffer");
     const value: RuleSet = JSON.parse(decoder.decode(convert(bytes, 1)));
     // Upstream omits the rules property for an empty rule set.
     value.rules ??= [];

@@ -1,8 +1,9 @@
-// srs-ts: POSIX socket optimizations are unused by the in-memory codec.
+// @zhexin/srs: POSIX socket optimizations are unused by the in-memory codec.
 package bufio
 
 import (
 	"errors"
+
 	"github.com/sagernet/sing/common/buf"
 	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"
